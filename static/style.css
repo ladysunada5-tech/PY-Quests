@@ -1,0 +1,107 @@
+:root {
+    --midnight: #0a0e17;
+    --gold: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--midnight);
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Background Decorative Circles */
+.bg-circles .circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+}
+.c1 { width: 400px; height: 400px; background: #1a2a6c; top: -10%; left: -10%; }
+.c2 { width: 300px; height: 300px; background: #b21f1f; bottom: -5%; right: -5%; opacity: 0.3; }
+
+/* Glassmorphism Card */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+h1 { color: var(--gold); font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 10px; }
+
+.gold-btn {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 30px;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.gold-btn:hover {
+    background: var(--gold);
+    color: var(--midnight);
+    box-shadow: 0 0 15px var(--gold-glow);
+}
+
+/* Quiz UI Components */
+.progress-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.option-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: left;
+}
+
+.option-btn:hover { background: rgba(255,255,255,0.1); }
+
+/* Feedback Transitions */
+.correct { border-color: #2ecc71 !important; background: rgba(46, 204, 113, 0.2) !important; }
+.incorrect { border-color: #e74c3c !important; background: rgba(231, 76, 60, 0.2) !important; }
+
+.hidden { display: none; }
+
+.score-circle {
+    font-size: 3rem;
+    color: var(--gold);
+    margin: 20px 0;
+}
